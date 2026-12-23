@@ -1,0 +1,98 @@
+.mgn-thanks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 6cqi, 110px);
+  align-items: center;
+  max-width: 1500px;
+  margin: 0 auto;
+  min-height: calc(var(--mgn-h) - 220px);
+}
+.mgn-avatar {
+  position: relative;
+  width: clamp(96px, 10cqi, 150px);
+  aspect-ratio: 1;
+}
+.mgn-avatar img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 50%;
+  filter: grayscale(1);
+}
+.mgn-thanks-title {
+  font-size: clamp(58px, 7.8cqi, 140px);
+  margin: clamp(18px, 2.4cqi, 34px) 0 0;
+  color: var(--fg);
+}
+.mgn-touch {
+  margin-top: clamp(18px, 2.2cqi, 30px);
+  display: grid;
+  gap: 6px;
+  font-size: clamp(13px, 1.08cqi, 16px);
+}
+.mgn-touch b {
+  font-weight: 600;
+}
+.mgn-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin-top: clamp(18px, 2.4cqi, 32px);
+}
+.mgn-links a {
+  position: relative;
+  font-family: var(--mgn-hand);
+  font-size: clamp(20px, 2cqi, 28px);
+  color: var(--mgn-pen);
+}
+.mgn-links a .mgn-draw {
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.45s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.mgn-links a:hover .mgn-draw,
+.mgn-links a:focus-visible .mgn-draw {
+  stroke-dashoffset: 0;
+}
+.mgn-letter {
+  font-size: clamp(21px, 2.05cqi, 30px);
+  line-height: 1.22;
+  max-width: 21em;
+  justify-self: end;
+}
+.mgn-letter p {
+  margin: 0 0 0.8em;
+}
+.mgn-signature {
+  position: relative;
+  display: inline-block;
+  font-size: 1.5em;
+  margin-top: 0.2em;
+  transform: rotate(-4deg);
+}
+.mgn-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: clamp(36px, 5cqi, 70px);
+  margin-top: clamp(36px, 5cqi, 70px);
+  border-top: 1px solid var(--rule);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  max-width: 1500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.mgn-foot button {
+  font-family: var(--mgn-hand);
+  font-size: 21px;
+  letter-spacing: 0;
+  color: var(--mgn-pen);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}

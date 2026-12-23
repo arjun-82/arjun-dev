@@ -1,0 +1,81 @@
+.mgn-deal {
+  display: block;
+  height: calc(var(--mgn-h) * 2.3);
+  padding: 0;
+}
+.mgn-deal-stage {
+  position: sticky;
+  top: 0;
+  height: var(--mgn-h);
+  min-height: 560px;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(70px, 7.5cqi, 120px) clamp(18px, 5.2cqi, 92px) clamp(30px, 4cqi, 60px);
+  overflow: hidden;
+}
+.mgn-deal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+.mgn-deal-note {
+  position: relative;
+  font-size: clamp(20px, 2.1cqi, 30px);
+  max-width: 12em;
+  text-align: right;
+  transform: rotate(-3deg);
+  margin-top: 0.6em;
+}
+.mgn-row {
+  position: relative;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(14px, 2.4cqi, 40px);
+  flex-wrap: nowrap;
+  min-height: 0;
+}
+.mgn-card {
+  position: relative;
+  flex: none;
+  width: clamp(78px, 14.2cqi, 210px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform;
+}
+.mgn-card > button {
+  display: block;
+  width: 100%;
+  border-radius: 16%/7.4%;
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.2, 1.2);
+}
+.mgn-card > button:hover,
+.mgn-card > button:focus-visible {
+  transform: translateY(-12px) scale(1.04);
+}
+.mgn-card-label {
+  margin-top: clamp(12px, 1.4cqi, 20px);
+  font-size: clamp(17px, 1.9cqi, 27px);
+  white-space: nowrap;
+}
+.mgn-card-tag {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%) rotate(-4deg);
+  font-size: clamp(15px, 1.6cqi, 23px);
+  white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.mgn-card-tag svg {
+  width: 24px;
+  height: 30px;
+}
+.mgn-card:nth-child(even) .mgn-card-tag {
+  transform: translateX(-50%) rotate(4deg);
+}

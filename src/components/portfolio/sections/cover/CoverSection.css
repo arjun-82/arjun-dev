@@ -1,0 +1,154 @@
+.mgn-cover {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding-top: 60px;
+  touch-action: pan-y;
+}
+.mgn-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  pointer-events: none;
+  z-index: 3;
+}
+.mgn-cover-in {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.mgn-title {
+  display: flex;
+  white-space: nowrap;
+  font-size: clamp(78px, 21.5cqi, 370px);
+  color: var(--fg);
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+.mgn-l {
+  position: relative;
+  display: inline-block;
+  will-change: transform;
+}
+.mgn-lc {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.08em 0.015em 0.16em;
+  margin: -0.08em -0.015em -0.16em;
+}
+.mgn-li {
+  display: inline-block;
+}
+.mgn-orbit {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.mgn-orbit svg {
+  position: absolute;
+  overflow: visible;
+  left: 0;
+  top: 0;
+}
+.mgn-orbit-back {
+  z-index: -1;
+}
+.mgn-star {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 2;
+}
+.mgn-star svg {
+  position: absolute;
+  left: -14px;
+  top: -14px;
+  width: 28px;
+  height: 28px;
+  overflow: visible;
+}
+.mgn-star path {
+  fill: var(--mgn-pen);
+  stroke: none;
+}
+.mgn-sig {
+  position: absolute;
+  right: -1%;
+  top: -0.55em;
+  transform: rotate(-7deg);
+  font-size: clamp(30px, 4.4cqi, 72px);
+  white-space: nowrap;
+  cursor: default;
+  z-index: 2;
+}
+.mgn-sig-arrow {
+  position: absolute;
+  right: calc(100% - 0.55em);
+  top: 0.5em;
+  width: 2.3em;
+  height: auto;
+  aspect-ratio: 150/110;
+  stroke-width: 2.1;
+}
+.mgn-pill-wrap {
+  position: relative;
+  margin-top: clamp(8px, 1.2cqi, 18px);
+  align-self: flex-end;
+  margin-right: 6%;
+}
+.mgn-pill {
+  position: relative;
+  display: inline-block;
+  padding: 0.32em 1.1em 0.36em;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  font-size: clamp(12px, 1.35cqi, 19px);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--fg);
+}
+.mgn-cover-meta {
+  position: absolute;
+  left: clamp(18px, 5.2cqi, 92px);
+  right: clamp(18px, 5.2cqi, 92px);
+  bottom: clamp(20px, 3cqi, 40px);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.mgn-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mgn-hand);
+  font-size: 22px;
+  letter-spacing: 0;
+  color: var(--mgn-pen);
+}
+.mgn-hint svg {
+  width: 22px;
+  height: 40px;
+  animation: mgn-bob 2.2s ease-in-out infinite;
+}
+@keyframes mgn-bob {
+  0%,
+  100% {
+    transform: translateY(-3px);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}

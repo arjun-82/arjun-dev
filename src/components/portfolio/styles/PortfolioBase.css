@@ -1,0 +1,225 @@
+.mgn-root {
+  position: relative;
+  container-type: inline-size;
+  isolation: isolate;
+  overflow-x: clip;
+  background: var(--mgn-paper);
+  color: var(--mgn-ink);
+  font-family: var(--mgn-body);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.mgn-root *,
+.mgn-root *::before,
+.mgn-root *::after {
+  box-sizing: border-box;
+}
+.mgn-root :where(img) {
+  max-width: none;
+  display: block;
+}
+.mgn-root :where(button) {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.mgn-root :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+.mgn-root :focus-visible {
+  outline: 2px dashed var(--mgn-pen);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.mgn-display {
+  font-family: var(--mgn-display);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.012em;
+}
+.mgn-hand {
+  font-family: var(--mgn-hand);
+  color: var(--mgn-pen);
+  font-weight: 500;
+  line-height: 1.02;
+}
+.mgn-p {
+  font-size: clamp(13px, 1.08cqi, 16px);
+  line-height: 1.7;
+  color: var(--fg);
+}
+.mgn-muted {
+  color: var(--muted);
+}
+.mgn-h2 {
+  font-size: clamp(54px, 8.6cqi, 150px);
+  margin: 0;
+  color: var(--fg);
+}
+
+.mgn-sheet {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: var(--mgn-h);
+  padding: clamp(76px, 8cqi, 130px) clamp(18px, 5.2cqi, 92px) clamp(56px, 6cqi, 100px);
+  color: var(--fg);
+}
+.mgn-sheet[data-tone="paper"] {
+  --fg: var(--mgn-ink);
+  --muted: color-mix(in oklab, var(--mgn-ink) 60%, var(--mgn-paper));
+  --rule: color-mix(in oklab, var(--mgn-ink) 16%, var(--mgn-paper));
+  background: var(--mgn-paper);
+}
+.mgn-sheet[data-tone="night"] {
+  --fg: #ecebe7;
+  --muted: color-mix(in oklab, #ecebe7 62%, var(--mgn-night));
+  --rule: color-mix(in oklab, #ecebe7 16%, var(--mgn-night));
+  isolation: isolate;
+}
+.mgn-sheet > * {
+  width: 100%;
+}
+.mgn-sheet-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--mgn-night);
+  pointer-events: none;
+}
+.mgn-grain {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: radial-gradient(color-mix(in oklab, var(--mgn-ink) 9%, transparent) 0.6px, transparent 0.7px);
+  background-size: 5px 5px;
+}
+.mgn-sheet[data-tone="night"] .mgn-grain {
+  mix-blend-mode: screen;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 0.6px, transparent 0.7px);
+}
+
+.mgn-mk {
+  position: relative;
+  display: inline-block;
+  white-space: normal;
+}
+.mgn-mark {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--mgn-pen);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mgn-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.mgn-ink {
+  fill: none;
+  stroke: var(--mgn-pen);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+.mgn-write,
+.mgn-card-write {
+  display: inline-block;
+}
+.mgn-note-swap {
+  display: inline-block;
+  animation: mgn-swap 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes mgn-swap {
+  from {
+    opacity: 0;
+    transform: translateY(8px) rotate(-1deg);
+  }
+}
+
+.mgn-split {
+  display: inline;
+}
+.mgn-w {
+  display: inline-block;
+  white-space: nowrap;
+}
+.mgn-c {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.06em 0.01em 0.12em;
+  margin: -0.06em -0.01em -0.12em;
+}
+.mgn-ci {
+  display: inline-block;
+  will-change: transform;
+}
+
+.mgn-hd {
+  position: relative;
+  display: inline-block;
+}
+.mgn-uline {
+  display: block;
+  width: min(70%, 320px);
+  height: auto;
+  aspect-ratio: 300/26;
+  margin-top: 0.1em;
+}
+.mgn-uline path {
+  fill: none;
+  stroke: var(--mgn-pen);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.mgn-email {
+  position: relative;
+  justify-self: start;
+  font-weight: 400;
+  font-size: clamp(14px, 1.25cqi, 18px);
+  text-align: left;
+  color: var(--fg);
+}
+.mgn-email .mgn-draw {
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.5s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.mgn-email:hover .mgn-draw,
+.mgn-email:focus-visible .mgn-draw {
+  stroke-dashoffset: 0;
+}
+.mgn-copied {
+  position: absolute;
+  left: 100%;
+  top: -0.9em;
+  margin-left: 10px;
+  font-family: var(--mgn-hand);
+  font-size: 20px;
+  color: var(--mgn-pen);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(6px) rotate(-6deg);
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+.mgn-copied[data-on="true"] {
+  opacity: 1;
+  transform: translateY(0) rotate(-6deg);
+}
