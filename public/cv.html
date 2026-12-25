@@ -14,23 +14,25 @@
         --rule: #171719;
         --soft-rule: #dedcd4;
         --accent: #7d84ef;
+        --cv-scale: 1;
       }
       * {
         box-sizing: border-box;
       }
       body {
         margin: 0;
-        padding: 28px 16px 64px;
+        padding: 24px 12px 56px;
         background: var(--bg);
         color: var(--ink);
         font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
-        font-size: 12.6px;
-        line-height: 1.38;
+        font-size: 12.2px;
+        line-height: 1.36;
         -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
       }
       .toolbar {
-        max-width: 210mm;
-        margin: 0 auto 16px;
+        width: min(210mm, 100%);
+        margin: 0 auto 14px;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -64,44 +66,51 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 24px;
+        gap: 20px;
+      }
+      .page-slot {
+        width: calc(210mm * var(--cv-scale));
+        height: calc(297mm * var(--cv-scale));
+        flex: none;
       }
       .a4-page {
         position: relative;
         width: 210mm;
-        min-height: 297mm;
+        height: 297mm;
         background: var(--sheet);
         border: 1px solid var(--soft-rule);
         box-shadow: 0 20px 50px -28px rgba(0, 0, 0, 0.25);
-        padding: 12mm 14mm 14mm;
+        padding: 11mm 14mm 12mm;
+        overflow: hidden;
+        transform: scale(var(--cv-scale));
+        transform-origin: top left;
       }
       .page-num {
         position: absolute;
         right: 14mm;
         bottom: 6mm;
-        font-size: 11px;
+        font-size: 10.5px;
         color: #8c8b85;
         letter-spacing: 0.04em;
       }
       .cv-header {
-        margin-bottom: 12px;
+        margin-bottom: 11px;
       }
       .cv-name-row {
         display: flex;
-        flex-wrap: wrap;
         align-items: baseline;
         gap: 8px;
       }
       .cv-name {
         margin: 0;
-        font-size: 24px;
+        font-size: 23px;
         font-weight: 700;
         letter-spacing: 0.02em;
         text-transform: uppercase;
         line-height: 1.1;
       }
       .cv-role {
-        font-size: 17px;
+        font-size: 16.5px;
         font-weight: 400;
         letter-spacing: 0.04em;
         text-transform: uppercase;
@@ -109,12 +118,13 @@
       }
       .cv-contact {
         margin-top: 5px;
-        font-size: 12px;
+        font-size: 11.8px;
         color: var(--ink);
         display: flex;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         align-items: center;
-        gap: 3px 7px;
+        gap: 7px;
+        white-space: nowrap;
       }
       .cv-contact a {
         color: inherit;
@@ -128,16 +138,16 @@
         color: #9b9a95;
       }
       .cv-section {
-        margin-top: 13px;
+        margin-top: 12px;
       }
       .a4-page > .cv-section:first-child {
         margin-top: 0;
       }
       h2 {
-        margin: 0 0 7px;
+        margin: 0 0 6px;
         padding-bottom: 2px;
         border-bottom: 1.4px solid var(--rule);
-        font-size: 11.5px;
+        font-size: 11.2px;
         font-weight: 700;
         letter-spacing: 0.06em;
         text-transform: uppercase;
@@ -147,7 +157,7 @@
         color: var(--ink);
       }
       .entry {
-        margin-bottom: 9px;
+        margin-bottom: 8.5px;
       }
       .entry:last-child {
         margin-bottom: 0;
@@ -159,7 +169,7 @@
         gap: 14px;
       }
       .entry-main {
-        font-size: 12.6px;
+        font-size: 12.2px;
       }
       .entry-main strong {
         font-weight: 700;
@@ -171,9 +181,10 @@
       .entry-meta {
         flex: none;
         text-align: right;
-        font-size: 11.8px;
-        line-height: 1.3;
+        font-size: 11.4px;
+        line-height: 1.28;
         color: var(--ink);
+        white-space: nowrap;
       }
       .entry-place {
         display: block;
@@ -181,7 +192,7 @@
         color: var(--muted);
       }
       .bullets {
-        margin: 3px 0 0;
+        margin: 2.5px 0 0;
         padding-left: 14px;
         list-style: none;
       }
@@ -202,25 +213,25 @@
       .skills-grid {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 10px 16px;
+        gap: 10px 14px;
       }
       .skill-group {
-        margin-bottom: 8px;
+        margin-bottom: 7px;
       }
       .skill-group:last-child {
         margin-bottom: 0;
       }
       .skill-title {
         font-weight: 700;
-        font-size: 12.2px;
-        margin-bottom: 2px;
+        font-size: 11.8px;
+        margin-bottom: 1.5px;
       }
       .skill-sub {
         margin: 0;
         padding-left: 11px;
         list-style: none;
-        font-size: 12px;
-        line-height: 1.35;
+        font-size: 11.6px;
+        line-height: 1.32;
       }
       .skill-sub li {
         position: relative;
@@ -232,44 +243,18 @@
         color: var(--muted);
       }
       .langs {
-        font-size: 12.6px;
+        font-size: 12.2px;
       }
       .ach-item {
-        margin-bottom: 7px;
+        margin-bottom: 6.5px;
       }
       .ach-item:last-child {
         margin-bottom: 0;
       }
       .ach-title {
         font-weight: 700;
-        font-size: 12.4px;
+        font-size: 12px;
         margin-bottom: 1px;
-      }
-      @media (max-width: 840px) {
-        .a4-page {
-          width: 100%;
-          min-height: auto;
-          padding: 24px 20px 36px;
-        }
-        .page-num {
-          right: 20px;
-          bottom: 12px;
-        }
-        .entry-row {
-          flex-direction: column;
-          gap: 2px;
-        }
-        .entry-meta {
-          text-align: left;
-        }
-        .skills-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-      }
-      @media (max-width: 460px) {
-        .skills-grid {
-          grid-template-columns: minmax(0, 1fr);
-        }
       }
       @media print {
         @page {
@@ -279,7 +264,7 @@
         body {
           background: #ffffff;
           padding: 0;
-          font-size: 9.4pt;
+          font-size: 9.2pt;
           line-height: 1.34;
         }
         .toolbar,
@@ -290,21 +275,25 @@
           display: block;
           gap: 0;
         }
+        .page-slot {
+          width: 210mm;
+          height: 297mm;
+          page-break-after: always;
+          break-after: page;
+        }
+        .page-slot:last-child {
+          page-break-after: auto;
+          break-after: auto;
+        }
         .a4-page {
           width: 210mm;
           height: 297mm;
-          min-height: 297mm;
           margin: 0;
           border: 0;
           box-shadow: none;
           padding: 11mm 14mm;
           overflow: hidden;
-          page-break-after: always;
-          break-after: page;
-        }
-        .a4-page:last-child {
-          page-break-after: auto;
-          break-after: auto;
+          transform: none !important;
         }
       }
     </style>
@@ -315,323 +304,344 @@
       <button type="button" onclick="window.print()">Print / Save as PDF</button>
     </div>
 
-    <main class="cv-pages">
+    <main class="cv-pages" id="cv-pages">
       <!-- Page 1: Header, Profile, Experience, Education -->
-      <section class="a4-page" aria-label="CV Page 1">
-        <header class="cv-header">
-          <div class="cv-name-row">
-            <h1 class="cv-name">Arjun C</h1>
-            <span class="cv-role">Flutter Developer</span>
-          </div>
-          <div class="cv-contact">
-            <a href="mailto:c.arjun.official@gmail.com">c.arjun.official@gmail.com</a>
-            <span class="sep">|</span>
-            <a href="tel:+918078235564">+91 80782 35564</a>
-            <span class="sep">|</span>
-            <span>Ulliyeri, Kozhikode</span>
-            <span class="sep">|</span>
-            <a href="https://arjyun.netlify.app/" target="_blank" rel="noreferrer">Portfolio</a>
-            <span class="sep">|</span>
-            <a href="https://linkedin.com/in/arjun-c-674395343" target="_blank" rel="noreferrer">LinkedIn</a>
-          </div>
-        </header>
-
-        <section class="cv-section">
-          <h2>Profile</h2>
-          <p>
-            Flutter Developer with hands-on experience building scalable, cross-platform mobile applications using
-            Flutter and Dart. Skilled in Clean Architecture, Firebase, REST API integration, and state management using
-            GetX, Provider, and Riverpod. Experienced in developing responsive applications, implementing
-            authentication, real-time data synchronization, push notifications, and application deployment. Strong
-            understanding of software development workflows, requirement analysis, team collaboration, and project
-            coordination.
-          </p>
-        </section>
-
-        <section class="cv-section">
-          <h2>Experience</h2>
-
-          <article class="entry">
-            <div class="entry-row">
-              <div class="entry-main"><strong>Coperor Creative</strong>, <em>Jr. Flutter Developer</em></div>
-              <div class="entry-meta">
-                02/2026 &ndash; Present
-                <span class="entry-place">Kozhikode</span>
-              </div>
+      <div class="page-slot">
+        <section class="a4-page" aria-label="CV Page 1">
+          <header class="cv-header">
+            <div class="cv-name-row">
+              <h1 class="cv-name">Arjun C</h1>
+              <span class="cv-role">Flutter Developer</span>
             </div>
-            <ul class="bullets">
-              <li>Coordinating end-to-end project workflows across development, UI/UX design, and management teams to ensure timely project delivery.</li>
-              <li>Managing client communication, requirement gathering, project planning, and task allocation throughout the development lifecycle.</li>
-              <li>Organizing sprint planning, team meetings, progress reviews, and deadline tracking to maintain development efficiency.</li>
-              <li>Collaborating with developers and QA teams on technical problem-solving, bug resolution, application optimization, testing, and deployment management.</li>
-            </ul>
-          </article>
-
-          <article class="entry">
-            <div class="entry-row">
-              <div class="entry-main"><strong>Total X Software</strong>, <em>Flutter Developer</em></div>
-              <div class="entry-meta">
-                11/2025 &ndash; 01/2026
-                <span class="entry-place">Malappuram</span>
-              </div>
+            <div class="cv-contact">
+              <a href="mailto:c.arjun.official@gmail.com">c.arjun.official@gmail.com</a>
+              <span class="sep">|</span>
+              <a href="tel:+918078235564">+91 80782 35564</a>
+              <span class="sep">|</span>
+              <span>Ulliyeri, Kozhikode</span>
+              <span class="sep">|</span>
+              <a href="https://arjun-dev.vercel.app/" target="_blank" rel="noreferrer">Portfolio</a>
+              <span class="sep">|</span>
+              <a href="https://linkedin.com/in/arjun-c-674395343" target="_blank" rel="noreferrer">LinkedIn</a>
             </div>
-            <ul class="bullets">
-              <li>Worked on multiple Flutter projects within a 3-month period, contributing to application development, feature implementation, and project delivery.</li>
-              <li>Implemented Clean Architecture, Repository Pattern, and Dependency Injection to build scalable and maintainable applications.</li>
-              <li>Utilized Provider state management, Unit Testing, and Widget Testing to improve application performance and reliability.</li>
-              <li>Optimized Firebase Firestore with real-time streams, efficient queries, indexing, pagination, and lazy loading.</li>
-            </ul>
-          </article>
+          </header>
 
-          <article class="entry">
-            <div class="entry-row">
-              <div class="entry-main"><strong>Meridian Solutions Inc</strong>, <em>Flutter Developer Intern</em></div>
-              <div class="entry-meta">
-                09/2025 &ndash; 10/2025
-                <span class="entry-place">Kozhikode</span>
-              </div>
-            </div>
-            <ul class="bullets">
-              <li>Implemented secure JWT-based API authentication using custom HTTP Interceptors for seamless authorization.</li>
-              <li>Integrated OneSignal Push Notifications to enable cross-platform notifications and improve user engagement.</li>
-              <li>Converted high-fidelity Figma designs into pixel-perfect, responsive Flutter interfaces.</li>
-              <li>Developed a reusable component library featuring 15+ custom widgets to ensure UI consistency and maintainability.</li>
-            </ul>
-          </article>
-
-          <article class="entry">
-            <div class="entry-row">
-              <div class="entry-main"><strong>Doctosmart Enterprises Pvt. Ltd</strong>, <em>Flutter Developer Intern</em></div>
-              <div class="entry-meta">
-                11/2024 &ndash; 02/2025
-                <span class="entry-place">Kozhikode</span>
-              </div>
-            </div>
-            <ul class="bullets">
-              <li>Developed and enhanced Flutter mobile application features, contributing to improved user engagement and application functionality.</li>
-              <li>Implemented GetX and Riverpod for efficient state management and optimized UI performance.</li>
-              <li>Integrated Firebase Authentication and Cloud Firestore for secure user authentication and data management.</li>
-              <li>Collaborated with UI/UX designers to convert Figma designs into responsive, animated interfaces for Android and iOS.</li>
-            </ul>
-          </article>
-        </section>
-
-        <section class="cv-section">
-          <h2>Education</h2>
-
-          <article class="entry">
-            <div class="entry-row">
-              <div class="entry-main"><strong>Flutter Developer Course</strong>, Soften Technologies, Ernakulam</div>
-              <div class="entry-meta">
-                08/2023 &ndash; 05/2024
-                <span class="entry-place">Ernakulam</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="entry">
-            <div class="entry-row">
-              <div class="entry-main"><strong>Diploma in Computer Engineering</strong>, HHM JDT Islam Polytechnic College, Kozhikode</div>
-              <div class="entry-meta">
-                08/2020 &ndash; 06/2023
-                <span class="entry-place">Kozhikode</span>
-              </div>
-            </div>
-            <p class="edu-desc">
-              Diploma in Computer Engineering &mdash; achieved a <strong>CGPA of 7.32</strong>. Core coursework emphasized
-              Software Development, data structures, and operating system principles, providing a robust technical
-              foundation for high-performance mobile apps.
+          <section class="cv-section">
+            <h2>Profile</h2>
+            <p>
+              Flutter Developer with hands-on experience building scalable, cross-platform mobile applications using
+              Flutter and Dart. Skilled in Clean Architecture, Firebase, REST API integration, and state management using
+              GetX, Provider, and Riverpod. Experienced in developing responsive applications, implementing
+              authentication, real-time data synchronization, push notifications, and application deployment. Strong
+              understanding of software development workflows, requirement analysis, team collaboration, and project
+              coordination.
             </p>
-          </article>
+          </section>
 
-          <article class="entry">
-            <div class="entry-row">
-              <div class="entry-main"><strong>Higher Secondary in Computer Science</strong>, GVHSS Atholi, Kozhikode</div>
-              <div class="entry-meta">
-                07/2017 &ndash; 04/2019
-                <span class="entry-place">Kozhikode</span>
+          <section class="cv-section">
+            <h2>Experience</h2>
+
+            <article class="entry">
+              <div class="entry-row">
+                <div class="entry-main"><strong>Coperor Creative</strong>, <em>Jr. Flutter Developer</em></div>
+                <div class="entry-meta">
+                  02/2026 &ndash; Present
+                  <span class="entry-place">Kozhikode</span>
+                </div>
               </div>
-            </div>
-          </article>
-        </section>
+              <ul class="bullets">
+                <li>Coordinating end-to-end project workflows across development, UI/UX design, and management teams to ensure timely project delivery.</li>
+                <li>Managing client communication, requirement gathering, project planning, and task allocation throughout the development lifecycle.</li>
+                <li>Organizing sprint planning, team meetings, progress reviews, and deadline tracking to maintain development efficiency.</li>
+                <li>Collaborating with developers and QA teams on technical problem-solving, bug resolution, application optimization, testing, and deployment management.</li>
+              </ul>
+            </article>
 
-        <span class="page-num">Page 1 of 2</span>
-      </section>
+            <article class="entry">
+              <div class="entry-row">
+                <div class="entry-main"><strong>Total X Software</strong>, <em>Flutter Developer</em></div>
+                <div class="entry-meta">
+                  11/2025 &ndash; 01/2026
+                  <span class="entry-place">Malappuram</span>
+                </div>
+              </div>
+              <ul class="bullets">
+                <li>Worked on multiple Flutter projects within a 3-month period, contributing to application development, feature implementation, and project delivery.</li>
+                <li>Implemented Clean Architecture, Repository Pattern, and Dependency Injection to build scalable and maintainable applications.</li>
+                <li>Utilized Provider state management, Unit Testing, and Widget Testing to improve application performance and reliability.</li>
+                <li>Optimized Firebase Firestore with real-time streams, efficient queries, indexing, pagination, and lazy loading.</li>
+              </ul>
+            </article>
+
+            <article class="entry">
+              <div class="entry-row">
+                <div class="entry-main"><strong>Meridian Solutions Inc</strong>, <em>Flutter Developer Intern</em></div>
+                <div class="entry-meta">
+                  09/2025 &ndash; 10/2025
+                  <span class="entry-place">Kozhikode</span>
+                </div>
+              </div>
+              <ul class="bullets">
+                <li>Implemented secure JWT-based API authentication using custom HTTP Interceptors for seamless authorization.</li>
+                <li>Integrated OneSignal Push Notifications to enable cross-platform notifications and improve user engagement.</li>
+                <li>Converted high-fidelity Figma designs into pixel-perfect, responsive Flutter interfaces.</li>
+                <li>Developed a reusable component library featuring 15+ custom widgets to ensure UI consistency and maintainability.</li>
+              </ul>
+            </article>
+
+            <article class="entry">
+              <div class="entry-row">
+                <div class="entry-main"><strong>Doctosmart Enterprises Pvt. Ltd</strong>, <em>Flutter Developer Intern</em></div>
+                <div class="entry-meta">
+                  11/2024 &ndash; 02/2025
+                  <span class="entry-place">Kozhikode</span>
+                </div>
+              </div>
+              <ul class="bullets">
+                <li>Developed and enhanced Flutter mobile application features, contributing to improved user engagement and application functionality.</li>
+                <li>Implemented GetX and Riverpod for efficient state management and optimized UI performance.</li>
+                <li>Integrated Firebase Authentication and Cloud Firestore for secure user authentication and data management.</li>
+                <li>Collaborated with UI/UX designers to convert Figma designs into responsive, animated interfaces for Android and iOS.</li>
+              </ul>
+            </article>
+          </section>
+
+          <section class="cv-section">
+            <h2>Education</h2>
+
+            <article class="entry">
+              <div class="entry-row">
+                <div class="entry-main"><strong>Flutter Developer Course</strong>, Soften Technologies, Ernakulam</div>
+                <div class="entry-meta">
+                  08/2023 &ndash; 05/2024
+                  <span class="entry-place">Ernakulam</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="entry">
+              <div class="entry-row">
+                <div class="entry-main"><strong>Diploma in Computer Engineering</strong>, HHM JDT Islam Polytechnic College, Kozhikode</div>
+                <div class="entry-meta">
+                  08/2020 &ndash; 06/2023
+                  <span class="entry-place">Kozhikode</span>
+                </div>
+              </div>
+              <p class="edu-desc">
+                Diploma in Computer Engineering &mdash; achieved a <strong>CGPA of 7.32</strong>. Core coursework emphasized
+                Software Development, data structures, and operating system principles, providing a robust technical
+                foundation for high-performance mobile apps.
+              </p>
+            </article>
+
+            <article class="entry">
+              <div class="entry-row">
+                <div class="entry-main"><strong>Higher Secondary in Computer Science</strong>, GVHSS Atholi, Kozhikode</div>
+                <div class="entry-meta">
+                  07/2017 &ndash; 04/2019
+                  <span class="entry-place">Kozhikode</span>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <span class="page-num">Page 1 of 2</span>
+        </section>
+      </div>
 
       <!-- Page 2: Skills, Languages, Achievements, Projects -->
-      <section class="a4-page" aria-label="CV Page 2">
-        <section class="cv-section">
-          <h2>Skills</h2>
-          <div class="skills-grid">
-            <div>
-              <div class="skill-group">
-                <div class="skill-title">Flutter</div>
+      <div class="page-slot">
+        <section class="a4-page" aria-label="CV Page 2">
+          <section class="cv-section">
+            <h2>Skills</h2>
+            <div class="skills-grid">
+              <div>
+                <div class="skill-group">
+                  <div class="skill-title">Flutter</div>
+                </div>
+                <div class="skill-group">
+                  <div class="skill-title">State Management</div>
+                  <ul class="skill-sub">
+                    <li>GetX</li>
+                    <li>Provider</li>
+                    <li>Riverpod</li>
+                  </ul>
+                </div>
+                <div class="skill-group">
+                  <div class="skill-title">Collaboration</div>
+                  <ul class="skill-sub">
+                    <li>UI/UX Collaboration</li>
+                  </ul>
+                </div>
               </div>
-              <div class="skill-group">
-                <div class="skill-title">State Management</div>
-                <ul class="skill-sub">
-                  <li>GetX</li>
-                  <li>Provider</li>
-                  <li>Riverpod</li>
-                </ul>
+
+              <div>
+                <div class="skill-group">
+                  <div class="skill-title">Dart</div>
+                </div>
+                <div class="skill-group">
+                  <div class="skill-title">Architecture &amp; Patterns</div>
+                  <ul class="skill-sub">
+                    <li>Clean Architecture</li>
+                    <li>MVC</li>
+                    <li>MVVM</li>
+                  </ul>
+                </div>
+                <div class="skill-group">
+                  <div class="skill-title">Project Coordination</div>
+                  <ul class="skill-sub">
+                    <li>Sprint Planning</li>
+                    <li>Task Allocation</li>
+                    <li>Requirement Analysis</li>
+                    <li>Team Coordination</li>
+                    <li>Client Communication</li>
+                  </ul>
+                </div>
               </div>
-              <div class="skill-group">
-                <div class="skill-title">Collaboration</div>
-                <ul class="skill-sub">
-                  <li>UI/UX Collaboration</li>
-                </ul>
+
+              <div>
+                <div class="skill-group">
+                  <div class="skill-title">Mobile App Development</div>
+                  <ul class="skill-sub">
+                    <li>Cross-platform apps</li>
+                    <li>Responsive &amp; Adaptive UI</li>
+                    <li>Android Deployment</li>
+                    <li>iOS Deployment</li>
+                  </ul>
+                </div>
+                <div class="skill-group">
+                  <div class="skill-title">Quality</div>
+                  <ul class="skill-sub">
+                    <li>Unit &amp; Widget Testing</li>
+                    <li>Debugging</li>
+                    <li>Performance Optimization</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div>
+                <div class="skill-group">
+                  <div class="skill-title">Backend &amp; Service</div>
+                  <ul class="skill-sub">
+                    <li>RESTful APIs</li>
+                    <li>Firebase Authentication</li>
+                    <li>Cloud Firestore</li>
+                    <li>Local Storage</li>
+                    <li>OneSignal</li>
+                  </ul>
+                </div>
+                <div class="skill-group">
+                  <div class="skill-title">Tools</div>
+                  <ul class="skill-sub">
+                    <li>Git</li>
+                    <li>GitHub</li>
+                    <li>VS Code</li>
+                    <li>Android Studio</li>
+                    <li>Antigravity</li>
+                  </ul>
+                </div>
               </div>
             </div>
+          </section>
 
-            <div>
-              <div class="skill-group">
-                <div class="skill-title">Dart</div>
-              </div>
-              <div class="skill-group">
-                <div class="skill-title">Architecture &amp; Patterns</div>
-                <ul class="skill-sub">
-                  <li>Clean Architecture</li>
-                  <li>MVC</li>
-                  <li>MVVM</li>
-                </ul>
-              </div>
-              <div class="skill-group">
-                <div class="skill-title">Project Coordination</div>
-                <ul class="skill-sub">
-                  <li>Sprint Planning</li>
-                  <li>Task Allocation</li>
-                  <li>Requirement Analysis</li>
-                  <li>Team Coordination</li>
-                  <li>Client Communication</li>
-                </ul>
-              </div>
+          <section class="cv-section">
+            <h2>Languages</h2>
+            <div class="langs">English <span class="sep">|</span> Malayalam <span class="sep">|</span> Hindi</div>
+          </section>
+
+          <section class="cv-section">
+            <h2>Achievements</h2>
+            <div class="ach-item">
+              <div class="ach-title">End-to-End Mobile Application Development</div>
+              <p>
+                Contributed to multiple production-oriented Flutter applications across different business domains,
+                covering feature development, API integration, Firebase services, testing, debugging, and deployment
+                workflows.
+              </p>
             </div>
-
-            <div>
-              <div class="skill-group">
-                <div class="skill-title">Mobile App Development</div>
-                <ul class="skill-sub">
-                  <li>Cross-platform apps</li>
-                  <li>Responsive &amp; Adaptive UI</li>
-                  <li>Android Deployment</li>
-                  <li>iOS Deployment</li>
-                </ul>
-              </div>
-              <div class="skill-group">
-                <div class="skill-title">Quality</div>
-                <ul class="skill-sub">
-                  <li>Unit &amp; Widget Testing</li>
-                  <li>Debugging</li>
-                  <li>Performance Optimization</li>
-                </ul>
-              </div>
+            <div class="ach-item">
+              <div class="ach-title">Cross-Platform Application Delivery</div>
+              <p>
+                Contributed to Android, iOS, and web application development and deployment workflows, ensuring responsive
+                interfaces and consistent application functionality across platforms.
+              </p>
             </div>
-
-            <div>
-              <div class="skill-group">
-                <div class="skill-title">Backend &amp; Service</div>
-                <ul class="skill-sub">
-                  <li>RESTful APIs</li>
-                  <li>Firebase Authentication</li>
-                  <li>Cloud Firestore</li>
-                  <li>Local Storage</li>
-                  <li>OneSignal</li>
-                </ul>
-              </div>
-              <div class="skill-group">
-                <div class="skill-title">Tools</div>
-                <ul class="skill-sub">
-                  <li>Git</li>
-                  <li>GitHub</li>
-                  <li>VS Code</li>
-                  <li>Android Studio</li>
-                  <li>Antigravity</li>
-                </ul>
-              </div>
+            <div class="ach-item">
+              <div class="ach-title">Efficient Code Implementation</div>
+              <p>
+                Drove Agile efficiency by establishing continuous, proactive collaboration with the UI/UX team, which
+                consistently reduced feature implementation timelines by up to 30% and minimized late-stage rework.
+              </p>
             </div>
-          </div>
+            <div class="ach-item">
+              <div class="ach-title">Project Coordination &amp; Technical Collaboration</div>
+              <p>
+                Coordinated development workflows, requirement gathering, task allocation, sprint planning, team meetings,
+                progress tracking, and communication between technical and non-technical stakeholders.
+              </p>
+            </div>
+          </section>
+
+          <section class="cv-section">
+            <h2>Projects</h2>
+
+            <article class="entry">
+              <div class="entry-main"><strong>Yassist Field Service Management</strong>, <em>Coperor Creative Project</em></div>
+              <ul class="bullets">
+                <li>Developed a cross-platform Field Service Management application using Flutter, Dart, Firebase, and GetX with role-based access for Super Admins, Admins, Engineers, and Technicians.</li>
+                <li>Implemented real-time ticket management, job assignments, status tracking, and Firebase Cloud Messaging (FCM) for instant notifications.</li>
+                <li>Integrated Google Maps API, Firebase Authentication, Cloud Firestore, and Cloud Storage to support service location navigation, secure user management, and offline-friendly workflows.</li>
+              </ul>
+            </article>
+
+            <article class="entry">
+              <div class="entry-main"><strong>Springs Next Education App</strong>, <em>Total X Project</em></div>
+              <ul class="bullets">
+                <li>Developed a Flutter-based e-learning platform supporting live classes and recorded video sessions.</li>
+                <li>Built dedicated parent and student modules with role-based access, chapter-wise exams, mock tests, and progress tracking.</li>
+                <li>Integrated Firebase services and <strong>MSG91 OTP authentication</strong>, ensuring scalable architecture and responsive performance.</li>
+              </ul>
+            </article>
+
+            <article class="entry">
+              <div class="entry-main"><strong>FuyBuy - eCommerce Mobile App</strong>, <em>Flutter and Firebase</em></div>
+              <ul class="bullets">
+                <li>Developed a full-stack eCommerce application using Flutter, Dart, and Firebase.</li>
+                <li>Implemented Firebase Authentication, Cloud Firestore, product catalog, inventory management, and real-time data synchronization.</li>
+                <li>Integrated GetX state management to optimize UI performance and deliver a responsive shopping experience.</li>
+              </ul>
+            </article>
+
+            <article class="entry">
+              <div class="entry-main"><strong>Montra Expense Management System</strong>, <em>Self Project with Admin Web</em></div>
+              <ul class="bullets">
+                <li>Developed a full-stack Expense Tracker application using Flutter, Dart, and Firebase with dedicated user and admin modules.</li>
+                <li>Implemented Firebase Authentication and Cloud Firestore for secure user management, expense tracking, transaction records, and real-time data synchronization.</li>
+                <li>Built an admin dashboard with expense monitoring, user management, financial reports, and GetX state management for efficient application performance.</li>
+              </ul>
+            </article>
+          </section>
+
+          <span class="page-num">Page 2 of 2</span>
         </section>
-
-        <section class="cv-section">
-          <h2>Languages</h2>
-          <div class="langs">English <span class="sep">|</span> Malayalam <span class="sep">|</span> Hindi</div>
-        </section>
-
-        <section class="cv-section">
-          <h2>Achievements</h2>
-          <div class="ach-item">
-            <div class="ach-title">End-to-End Mobile Application Development</div>
-            <p>
-              Contributed to multiple production-oriented Flutter applications across different business domains,
-              covering feature development, API integration, Firebase services, testing, debugging, and deployment
-              workflows.
-            </p>
-          </div>
-          <div class="ach-item">
-            <div class="ach-title">Cross-Platform Application Delivery</div>
-            <p>
-              Contributed to Android, iOS, and web application development and deployment workflows, ensuring responsive
-              interfaces and consistent application functionality across platforms.
-            </p>
-          </div>
-          <div class="ach-item">
-            <div class="ach-title">Efficient Code Implementation</div>
-            <p>
-              Drove Agile efficiency by establishing continuous, proactive collaboration with the UI/UX team, which
-              consistently reduced feature implementation timelines by up to 30% and minimized late-stage rework.
-            </p>
-          </div>
-          <div class="ach-item">
-            <div class="ach-title">Project Coordination &amp; Technical Collaboration</div>
-            <p>
-              Coordinated development workflows, requirement gathering, task allocation, sprint planning, team meetings,
-              progress tracking, and communication between technical and non-technical stakeholders.
-            </p>
-          </div>
-        </section>
-
-        <section class="cv-section">
-          <h2>Projects</h2>
-
-          <article class="entry">
-            <div class="entry-main"><strong>Yassist Field Service Management</strong>, <em>Coperor Creative Project</em></div>
-            <ul class="bullets">
-              <li>Developed a cross-platform Field Service Management application using Flutter, Dart, Firebase, and GetX with role-based access for Super Admins, Admins, Engineers, and Technicians.</li>
-              <li>Implemented real-time ticket management, job assignments, status tracking, and Firebase Cloud Messaging (FCM) for instant notifications.</li>
-              <li>Integrated Google Maps API, Firebase Authentication, Cloud Firestore, and Cloud Storage to support service location navigation, secure user management, and offline-friendly workflows.</li>
-            </ul>
-          </article>
-
-          <article class="entry">
-            <div class="entry-main"><strong>Springs Next Education App</strong>, <em>Total X Project</em></div>
-            <ul class="bullets">
-              <li>Developed a Flutter-based e-learning platform supporting live classes and recorded video sessions.</li>
-              <li>Built dedicated parent and student modules with role-based access, chapter-wise exams, mock tests, and progress tracking.</li>
-              <li>Integrated Firebase services and <strong>MSG91 OTP authentication</strong>, ensuring scalable architecture and responsive performance.</li>
-            </ul>
-          </article>
-
-          <article class="entry">
-            <div class="entry-main"><strong>FuyBuy - eCommerce Mobile App</strong>, <em>Flutter and Firebase</em></div>
-            <ul class="bullets">
-              <li>Developed a full-stack eCommerce application using Flutter, Dart, and Firebase.</li>
-              <li>Implemented Firebase Authentication, Cloud Firestore, product catalog, inventory management, and real-time data synchronization.</li>
-              <li>Integrated GetX state management to optimize UI performance and deliver a responsive shopping experience.</li>
-            </ul>
-          </article>
-
-          <article class="entry">
-            <div class="entry-main"><strong>Montra Expense Management System</strong>, <em>Self Project with Admin Web</em></div>
-            <ul class="bullets">
-              <li>Developed a full-stack Expense Tracker application using Flutter, Dart, and Firebase with dedicated user and admin modules.</li>
-              <li>Implemented Firebase Authentication and Cloud Firestore for secure user management, expense tracking, transaction records, and real-time data synchronization.</li>
-              <li>Built an admin dashboard with expense monitoring, user management, financial reports, and GetX state management for efficient application performance.</li>
-            </ul>
-          </article>
-        </section>
-
-        <span class="page-num">Page 2 of 2</span>
-      </section>
+      </div>
     </main>
+
+    <script>
+      (function () {
+        var pages = document.getElementById("cv-pages");
+        var first = document.querySelector(".a4-page");
+        if (!pages || !first) return;
+        function fit() {
+          pages.style.setProperty("--cv-scale", "1");
+          var pageWidth = first.offsetWidth || 794;
+          var avail = Math.max(240, document.documentElement.clientWidth - 24);
+          var scale = Math.min(1, avail / pageWidth);
+          pages.style.setProperty("--cv-scale", scale.toFixed(4));
+        }
+        fit();
+        window.addEventListener("resize", fit);
+      })();
+    </script>
   </body>
 </html>
